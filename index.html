@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ku">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HARKI - OFFICIAL</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            background: #050505;
+            color: white;
+            font-family: 'Segoe UI', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* لایتی پشتەوە */
+        body::before {
+            content: "";
+            position: absolute;
+            width: 300px; height: 300px;
+            background: rgba(212, 175, 55, 0.2);
+            filter: blur(100px);
+            top: 10%; left: 10%;
+            z-index: -1;
+            animation: move-light 10s infinite alternate;
+        }
+
+        @keyframes move-light {
+            from { transform: translate(0, 0); }
+            to { transform: translate(100px, 100px); }
+        }
+
+        /* ناوی HARKI بە ستایلی لێدی ٣D */
+        .brand-name {
+            font-size: 80px;
+            font-weight: 900;
+            letter-spacing: 12px;
+            background: linear-gradient(to bottom, #fff, #888);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            position: relative;
+            margin-bottom: 50px;
+            filter: drop-shadow(0 0 20px rgba(255,255,255,0.3));
+            animation: floating 3s ease-in-out infinite;
+        }
+
+        @keyframes floating {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        /* کۆنتێنەری دوگمەکان */
+        .links-wrapper {
+            width: 90%;
+            max-width: 400px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        /* ستایلی دوگمەی شووشەیی */
+        .glass-btn {
+            position: relative;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 20px;
+            text-decoration: none;
+            color: white;
+            font-size: 18px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: 0.4s;
+            overflow: hidden;
+        }
+
+        /* لایتی نێۆن کە بە دەوریدا دەسووڕێتەوە */
+        .glass-btn::before {
+            content: "";
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: 0.5s;
+        }
+
+        .glass-btn:hover::before { left: 100%; }
+
+        .glass-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: scale(1.03);
+            border-color: rgba(255, 255, 255, 0.4);
+            box-shadow: 0 0 25px rgba(255, 255, 255, 0.1);
+        }
+
+        /* ڕەنگی ئایکۆنەکان */
+        .fa-snapchat { color: #FFFC00; font-size: 24px; }
+        .fa-tiktok { color: #00f2ea; font-size: 24px; }
+        .fa-instagram { color: #e1306c; font-size: 24px; }
+
+        .footer {
+            margin-top: 60px;
+            font-size: 12px;
+            color: #444;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+        }
+
+        /* لایتی جووڵاوی دەوری دوگمەکان (LED Effect) */
+        .led-border {
+            position: absolute;
+            inset: 0;
+            border-radius: 20px;
+            padding: 2px;
+            background: linear-gradient(90deg, #ff0000, #00ff00, #00ffff, #ff00ff, #ff0000);
+            background-size: 400%;
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            animation: led-move 4s linear infinite;
+            opacity: 0.5;
+        }
+
+        @keyframes led-move {
+            0% { background-position: 0%; }
+            100% { background-position: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="brand-name">HARKI</div>
+
+    <div class="links-wrapper">
+        
+        <a href="snapchat://add/zryan_kabir_harki" onclick="setTimeout(()=>{window.location.href='https://snapchat.com/t/NFC00ACp'},1000)" class="glass-btn">
+            <div class="led-border"></div>
+            <span>SNAPCHAT</span>
+            <i class="fab fa-snapchat"></i>
+        </a>
+
+        <a href="https://www.tiktok.com/@zryan_kabir_harki" target="_blank" class="glass-btn">
+            <div class="led-border"></div>
+            <span>TIKTOK</span>
+            <i class="fab fa-tiktok"></i>
+        </a>
+
+        <a href="https://www.instagram.com/zryan_meer_kabir" target="_blank" class="glass-btn">
+            <div class="led-border"></div>
+            <span>INSTAGRAM</span>
+            <i class="fab fa-instagram"></i>
+        </a>
+
+    </div>
+
+    <div class="footer">Premium Tech Solutions</div>
+
+</body>
+</html>
